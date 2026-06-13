@@ -1,0 +1,6 @@
+let valor = prompt("Digite um valor em real:");
+let dolar = 5.7;
+let euro = 6.1
+let valordolar = valor*dolar;
+let valoreuro = valor*euro;
+alert(`R$${valor} correspondem a $${valordolar} e €${valoreuro}.`);

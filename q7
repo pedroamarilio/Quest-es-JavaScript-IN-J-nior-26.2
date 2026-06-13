@@ -1,0 +1,58 @@
+const queue = [];
+
+function showMenu() {
+  console.log("\n=== CENTRAL DE ATENDIMENTO ===");
+
+  if (queue.length === 0) {
+    console.log("(Nenhum cliente na fila)");
+  } else {
+    queue.forEach((client, i) => {
+      const ordinal = (i + 1) + "º";
+      console.log(`${ordinal} ${client}`);
+    });
+  }
+
+  console.log("\n1 - Novo Cliente");
+  console.log("2 - Atender Cliente");
+  console.log("3 - Sair");
+}
+
+function main() {
+  let running = true;
+
+  while (running) {
+    showMenu();
+    const option = prompt("Escolha uma opção:");
+
+    switch (option) {
+      case "1":
+        const name = prompt("Digite o nome do cliente:");
+        if (name && name.trim()) {
+          queue.push(name.trim());
+          console.log(`\n${name.trim()} adicionado(a) na posição ${queue.length}º.`);
+        } else {
+          console.log("\nNome inválido.");
+        }
+        break;
+
+      case "2":
+        if (queue.length === 0) {
+          console.log("\nA fila está vazia.");
+        } else {
+          const attended = queue.shift();
+          console.log(`\nAtendendo: ${attended}`);
+        }
+        break;
+
+      case "3":
+        console.log("\nEncerrando o programa. Até logo!");
+        running = false;
+        break;
+
+      default:
+        console.log("\nOpção inválida. Tente novamente.");
+    }
+  }
+}
+
+main();

@@ -1,0 +1,17 @@
+let num = 1;
+let opc = "s";
+let fat = 1;
+ 
+
+ while (opc == "s"){
+   num = 1;
+   fat = parseInt(prompt("Digite um número: "));
+   if (fat > 0){
+   for (let i = 2; i <= fat; i++){
+       num = num*i;
+   }
+    opc = prompt(`O fatorial de ${fat} é ${num}. Deseja calcular outro fatorial? (s/n):`).toLowerCase();
+   } else {
+    opc = prompt("Você digitou um número inválido. Deseja continuar? (s/n): ").toLowerCase();
+  }
+}

@@ -1,0 +1,93 @@
+const time = [];
+
+function adicionarJogador(nome, idade, posicao, pontuacao) {
+  const jogador = { nome, idade, posicao, pontuacao };
+  time.push(jogador);
+  console.log(`${nome} adicionado(a) ao time.`);
+}
+
+function buscarPorPosicao(posicao) {
+  const resultado = time.filter(
+    p => p.posicao.toLowerCase() === posicao.toLowerCase()
+  );
+
+  if (resultado.length === 0) {
+    console.log(`Nenhum jogador encontrado na posição "${posicao}".`);
+  } else {
+    resultado.forEach(p =>
+      console.log(`${p.nome} | ${p.posicao} | Idade: ${p.idade} | Pontuação: ${p.pontuacao}`)
+    );
+  }
+
+  return resultado;
+}
+
+function listarTime() {
+  if (time.length === 0) {
+    console.log("Nenhum jogador cadastrado.");
+    return;
+  }
+  time.forEach(p =>
+    console.log(`${p.nome} | ${p.posicao} | Idade: ${p.idade} | Pontuação: ${p.pontuacao}`)
+  );
+}
+
+function calcularPontuacaoMedia() {
+  if (time.length === 0) {
+    console.log("Nenhum jogador cadastrado.");
+    return 0;
+  }
+  const soma = time.reduce((acc, p) => acc + p.pontuacao, 0);
+  const media = soma / time.length;
+  console.log(`Pontuação média do time: ${media.toFixed(1)}`);
+  return media;
+}
+
+function menu() {
+  let ativo = true;
+
+  while (ativo) {
+    const opcao = prompt(
+      "=== GERENCIADOR DE TIME ===\n" +
+      "1 - Adicionar jogador\n" +
+      "2 - Buscar por posição\n" +
+      "3 - Listar time\n" +
+      "4 - Calcular pontuação média\n" +
+      "5 - Sair\n\n" +
+      "Escolha uma opção:"
+    );
+
+    switch (opcao) {
+      case "1":
+        const nome = prompt("Nome:");
+        const idade = parseInt(prompt("Idade:"));
+        const posicao = prompt("Posição:");
+        const pontuacao = parseFloat(prompt("Pontuação:"));
+        adicionarJogador(nome, idade, posicao, pontuacao);
+        break;
+
+      case "2":
+        const pos = prompt("Digite a posição:");
+        buscarPorPosicao(pos);
+        break;
+
+      case "3":
+        listarTime();
+        break;
+
+      case "4":
+        calcularPontuacaoMedia();
+        break;
+
+      case "5":
+        console.log("Encerrando o programa. Até logo!");
+        ativo = false;
+        break;
+
+      default:
+        console.log("Opção inválida.");
+    }
+  }
+}
+
+menu();

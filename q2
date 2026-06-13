@@ -1,0 +1,13 @@
+const [a, b, c] = prompt("Digite os coeficientes a de uma equação quadrática de forma ax² + bx + c = 0: ").split(" ");
+let det = b*b + 4*a*c;
+
+if (det > 0){
+    let r1 = (((-1)*(b)) + Math.sqrt(det))/2*a;
+    let r2 = (((-1)*(b)) - Math.sqrt(det))/2*a;
+    alert(`As raízes reais da equação são ${r1} e ${r2}.`);
+} else if (det = 0){
+    let r1 = (((-1)*(b)) + Math.sqrt(det))/2*a;
+    alert(`Há uma única raíz real (dupla), ${r1}.`);
+} else {
+    alert(`A equação não possui raízes reais.`);
+}

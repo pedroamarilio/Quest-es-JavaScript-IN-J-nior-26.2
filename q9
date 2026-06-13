@@ -1,0 +1,21 @@
+let original = prompt("Digite uma palavra:");
+let junto;
+
+function compactaTexto(t) {
+  let compacto = [];
+
+  for (let i = 0; i < t.length; i++) {
+    if (i === 0 || t[i] !== t[i - 1]) {
+      compacto.push(t[i]);
+      compacto.push(1);
+    } else {
+      compacto[compacto.length - 1]++;  // ++ em número nunca concatena
+    }
+  }
+
+  junto = compacto.join('');
+}
+compactaTexto(original);
+
+console.log(junto);
+

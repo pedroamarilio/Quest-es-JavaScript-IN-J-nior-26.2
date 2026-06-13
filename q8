@@ -1,0 +1,22 @@
+let consumo = [200, 549, 567, 300, 670, 430, 450, 100, 859];
+let economico = prompt("Digite o valor máximo considerado econômico:");
+let classe = [];
+
+function analisarConsumo(consumo){
+    for (let i = 0; i < consumo.length; i++){
+        if (consumo[i] > economico){
+            classe.push("Acha que é sócio da Enel");
+        } else if (consumo[i] == economico){
+            classe.push("No Limite");
+        } else {
+            classe.push("Econômico");
+        }
+    }
+}
+
+analisarConsumo(consumo);
+
+console.log(classe);
+for (let j = 0; j < classe.length; j++){
+    console.log(`Aparelho ${j + 1}: ${classe[j]}`);
+}

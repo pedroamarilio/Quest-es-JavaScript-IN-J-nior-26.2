@@ -1,0 +1,13 @@
+let p = prompt("Digite uma palavra:").toLowerCase()
+
+function ReverseString(p){
+    return p.split('').reverse().join('');
+}
+
+let q = ReverseString(p);
+
+if (p == q){
+    alert("A palavra é um palíndromo!");
+} else {
+    alert("A palavra não é um palíndromo.");
+}
